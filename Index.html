@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | College Life, Connected</title>
+<style>
+:root{--navy:#101b3f;--blue:#3156a4;--teal:#42d6c4;--ink:#202943;--muted:#71809b;--bg:#f4f6fb;--white:#fff;--line:#e6eaf2}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{text-decoration:none;color:inherit}
+.topbar{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:800;white-space:nowrap}.logo span{color:var(--teal)}
+.navlinks{display:flex;align-items:center;gap:17px;list-style:none;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:#e8edff}.navlinks a:hover{color:var(--teal)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:11px 17px;background:var(--teal);color:#102044;font-weight:700;cursor:pointer}
+.btn.dark{background:var(--blue);color:white}.btn.light{background:white;color:var(--navy)}
+.hero{background:linear-gradient(120deg,#101b3f,#354f98);color:white;padding:75px 22px}
+.wrap{max-width:1120px;margin:auto}.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:35px}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:bold}
+.hero h1{font-size:clamp(35px,5vw,55px);line-height:1.12;margin:14px 0}
+.hero p{color:#e0e7ff;max-width:610px;margin-bottom:23px}
+.hero-panel{background:#ffffff12;border:1px solid #ffffff2b;border-radius:18px;padding:24px;backdrop-filter:blur(5px)}
+.hero-panel h3{margin-bottom:14px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick a{background:#ffffff16;padding:13px;border-radius:10px;font-size:13px}.quick b{display:block;color:var(--teal);font-size:20px}
+section{padding:58px 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.section-head h2{font-size:28px}.section-head p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:0 7px 24px #1a2b5509}
+.card h3{margin:8px 0 5px;color:#243f82}.card p{font-size:14px;color:var(--muted)}
+.icon{font-size:27px}.tag{display:inline-block;background:#eaf8f5;color:#16816e;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:bold;margin-top:12px}
+.login-section{background:#eaf0ff}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.auth-card{background:white;border:1px solid var(--line);border-radius:15px;padding:25px}
+.auth-card h3{margin-bottom:5px}.auth-card>p{color:var(--muted);font-size:13px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #dce2ed;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #a8e9df;border-color:#42bfae}
+.hint{font-size:11px;color:#8993a7;margin-top:8px}
+.course-card{min-height:170px}.course-card .btn{margin-top:15px;font-size:12px;padding:8px 12px}
+.attendance-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.big-number{font-size:44px;font-weight:800;color:#219b76}
+.progress{height:12px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:85%;background:#28b68a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:#53617a}
+.paper-row,.food-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.paper-row:last-child,.food-row:last-child{border-bottom:0}
+.paper-row p,.food-row p{font-size:12px;color:var(--muted)}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.food-card{overflow:hidden;padding:0}.food-art{height:125px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#fff0dc,#ffe2c1)}
+.food-info{padding:17px}.price{font-weight:bold;color:#16816e}
+.notice{padding:13px 15px;background:#f5f8ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;margin:10px 0}
+footer{background:var(--navy);color:#dce4ff;text-align:center;padding:28px 15px;font-size:13px}
+footer b{font-size:19px;color:white}
+.small-note{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:850px){.nav{flex-direction:column}.hero-grid{grid-template-columns:1fr}.grid,.food-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:570px){.navlinks{justify-content:center;gap:11px}.navlinks a{font-size:11px}.grid,.food-grid,.auth-grid,.attendance-layout{grid-template-columns:1fr}.section-head{display:block}.hero{padding:55px 18px}section{padding:43px 17px}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="logo" href="#home">Campus<span>Connect</span></a>
+<ul class="navlinks">
+<li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li><li><a href="#attendance">Attendance</a></li><li><a href="#papers">Question Papers</a></li><li><a href="#food">Food</a></li>
+</ul>
+<a class="btn" href="#login">Login / Register</a>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="kicker">YOUR COLLEGE LIFE, IN ONE PLACE</div>
+<h1>Campus life made <span style="color:#42d6c4">simpler.</span></h1>
+<p>Access learning resources, check your attendance, prepare with previous question papers and order food from campus favourites.</p>
+<a class="btn" href="#login">Get Started</a></div>
+<div class="hero-panel"><h3>Student Quick Access</h3><div class="quick">
+<a href="#courses"><b>06</b>Courses</a><a href="#attendance"><b>85%</b>Sample attendance</a>
+<a href="#papers"><b>12+</b>Question papers</a><a href="#food"><b>🍔</b>Food ordering</a>
+</div></div>
+</div></section>
+
+<section class="login-section" id="login"><div class="wrap">
+<div class="section-head"><div><h2>Student Login & Registration</h2><p>Start with your mobile number</p></div></div>
+<div class="auth-grid">
+<div class="auth-card"><h3>Welcome back</h3><p>Login to your student account using your phone number.</p>
+<form>
+<label for="login-phone">Phone number</label><input id="login-phone" type="tel" placeholder="Enter 10-digit mobile number" maxlength="10">
+<label for="login-otp">One-time password (OTP)</label><input id="login-otp" type="text" placeholder="Enter OTP">
+<button class="btn dark" type="button">Verify & Login</button>
+<p class="hint">Demo interface only. OTP delivery and verification are not connected.</p>
+</form></div>
+<div class="auth-card"><h3>Create student account</h3><p>Register to access the CampusConnect portal.</p>
+<form>
+<label for="student-name">Full name</label><input id="student-name" type="text" placeholder="Enter your name">
+<label for="student-phone">Phone number</label><input id="student-phone" type="tel" placeholder="Enter 10-digit mobile number" maxlength="10">
+<label for="student-college">College name</label><input id="student-college" type="text" placeholder="Enter college name">
+<label for="register-otp">OTP</label><input id="register-otp" type="text" placeholder="Enter OTP">
+<button class="btn dark" type="button">Register Account</button>
+<p class="hint">Demo interface only. Real registration needs a secure backend and OTP service.</p>
+</form></div>
+</div></div></section>
+
+<section id="courses"><div class="wrap">
+<div class="section-head"><div><h2>My Courses</h2><p>Explore your subjects and learning resources</p></div></div>
+<div class="grid">
+<div class="card course-card"><div class="icon">🤖</div><h3>Artificial Intelligence</h3><p>AI fundamentals, search techniques and applications.</p><span class="tag">Semester subject</span><br><a class="btn dark" href="#papers">View resources</a></div>
+<div class="card course-card"><div class="icon">🧠</div><h3>Machine Learning</h3><p>Data, algorithms, model training and evaluation.</p><span class="tag">Semester subject</span><br><a class="btn dark" href="#papers">View resources</a></div>
+<div class="card course-card"><div class="icon">🐍</div><h3>Python Programming</h3><p>Programming basics, functions and problem solving.</p><span class="tag">Practice</span><br><a class="btn dark" href="#papers">View resources</a></div>
+<div class="card course-card"><div class="icon">🗃️</div><h3>Database Management</h3><p>SQL, relational databases and database design.</p><span class="tag">Semester subject</span><br><a class="btn dark" href="#papers">View resources</a></div>
+<div class="card course-card"><div class="icon">📐</div><h3>Data Structures</h3><p>Arrays, linked lists, trees and algorithms.</p><span class="tag">Practice</span><br><a class="btn dark" href="#papers">View resources</a></div>
+<div class="card course-card"><div class="icon">🌐</div><h3>Web Technologies</h3><p>HTML, CSS and responsive website design.</p><span class="tag">Practice</span><br><a class="btn dark" href="#papers">View resources</a></div>
+</div></div></section>
+
+<section id="attendance" style="background:#fff"><div class="wrap">
+<div class="section-head"><div><h2>Attendance</h2><p>Monitor your class attendance</p></div></div>
+<div class="attendance-layout">
+<div class="card"><div class="big-number">85%</div><b>Overall attendance</b><div class="progress"><span></span></div><p>Sample percentage for layout preview. Replace with official student records.</p></div>
+<div class="card"><h3>Subject-wise attendance</h3><table><tr><th>Subject</th><th>Present</th><th>Attendance</th></tr><tr><td>AI</td><td>34 / 40</td><td>85%</td></tr><tr><td>ML</td><td>32 / 38</td><td>84%</td></tr><tr><td>Python</td><td>36 / 40</td><td>90%</td></tr><tr><td>DBMS</td><td>30 / 37</td><td>81%</td></tr></table></div>
+</div></div></section>
+
+<section id="papers"><div class="wrap">
+<div class="section-head"><div><h2>Exam Question Papers</h2><p>Find previous papers and practise for exams</p></div></div>
+<div class="card">
+<div class="paper-row"><div><b>Artificial Intelligence</b><p>Previous question paper · Semester exam</p></div><a class="btn dark" href="#papers">View paper</a></div>
+<div class="paper-row"><div><b>Machine Learning</b><p>Previous question paper · Semester exam</p></div><a class="btn dark" href="#papers">View paper</a></div>
+<div class="paper-row"><div><b>Database Management Systems</b><p>Previous question paper · Semester exam</p></div><a class="btn dark" href="#papers">View paper</a></div>
+<div class="paper-row"><div><b>Data Structures</b><p>Previous question paper · Semester exam</p></div><a class="btn dark" href="#papers">View paper</a></div>
+<p class="small-note">These are sample entries. Add verified PDF links from your college before publishing.</p>
+</div></div></section>
+
+<section id="food" style="background:#fff"><div class="wrap">
+<div class="section-head"><div><h2>Campus Food Corner 🍔</h2><p>Browse snacks and meals from the demo menu</p></div><span class="tag">Online food ordering UI</span></div>
+<div class="food-grid">
+<div class="card food-card"><div class="food-art">🍔</div><div class="food-info"><h3>Veg Burger</h3><p>Fresh burger with crispy patty</p><p class="price">₹60</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+<div class="card food-card"><div class="food-art">🥪</div><div class="food-info"><h3>Veg Sandwich</h3><p>Toasted sandwich with vegetables</p><p class="price">₹50</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+<div class="card food-card"><div class="food-art">🍕</div><div class="food-info"><h3>Pizza Slice</h3><p>Cheesy pizza slice</p><p class="price">₹80</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+<div class="card food-card"><div class="food-art">🍜</div><div class="food-info"><h3>Veg Noodles</h3><p>Hot noodles with vegetables</p><p class="price">₹70</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+<div class="card food-card"><div class="food-art">🥟</div><div class="food-info"><h3>Veg Momos</h3><p>Steamed momos with dip</p><p class="price">₹60</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+<div class="card food-card"><div class="food-art">☕</div><div class="food-info"><h3>Tea</h3><p>Freshly prepared tea</p><p class="price">₹15</p><a class="btn dark" href="mailto:srikanth08978@gmail.com?subject=CampusConnect%20food%20order">Order now</a></div></div>
+</div>
+<p class="small-note">Menu and prices are examples. Order buttons open an email draft; cart, payment and live restaurant fulfilment are not connected.</p>
+</div></section>
+
+<section><div class="wrap"><div class="section-head"><div><h2>Campus Updates</h2><p>Keep an eye on important notices</p></div></div>
+<div class="card"><div class="notice"><b>Exam timetable</b> — Check the official college notice board for confirmed dates.</div><div class="notice"><b>Technical events</b> — Watch for coding contests, workshops and seminars.</div><div class="notice"><b>Assignment reminders</b> — Keep track of submission dates for each subject.</div></div>
+</div></section>
+</main>
+<footer><b>CampusConnect</b><p>Designed by Srikanth · HTML5 & CSS3 student project</p><p>© 2026 CampusConnect</p></footer>
+</body></html>
